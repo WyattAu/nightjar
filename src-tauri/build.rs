@@ -268,6 +268,7 @@ fn split_versioned_so(name: &str) -> Option<(&str, usize)> {
 /// Source of truth: src/i18n/locales/*/translation.json
 /// The English "tray" section defines the struct fields.
 fn generate_tray_translations() {
+    use heck::ToSnakeCase;
     use std::collections::BTreeMap;
     use std::fs;
     use std::path::Path;
@@ -303,7 +304,7 @@ fn generate_tray_translations() {
     let english = translations.get("en").unwrap().as_object().unwrap();
     let fields: Vec<_> = english
         .keys()
-        .map(|k| (camel_to_snake(k), k.clone()))
+        .map(|k| (k.to_snake_case(), k.clone()))
         .collect();
 
     // Generate code
@@ -345,18 +346,6 @@ fn generate_tray_translations() {
         translations.len(),
         fields.len()
     );
-}
-
-fn camel_to_snake(s: &str) -> String {
-    s.chars()
-        .enumerate()
-        .fold(String::new(), |mut acc, (i, c)| {
-            if c.is_uppercase() && i > 0 {
-                acc.push('_');
-            }
-            acc.push(c.to_lowercase().next().unwrap());
-            acc
-        })
 }
 
 fn escape_string(s: &str) -> String {
