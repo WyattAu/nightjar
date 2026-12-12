@@ -33,9 +33,13 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   nix-build:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     continue-on-error: false
     steps:
       - uses: actions/checkout@v5

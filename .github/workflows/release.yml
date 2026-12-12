@@ -2,11 +2,15 @@ name: "Release"
 
 on: workflow_dispatch
 
+permissions:
+  contents: read
+
 jobs:
   create-release:
     permissions:
       contents: write
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     outputs:
       release-id: ${{ steps.create-release.outputs.result }}
       version: ${{ steps.get-version.outputs.version }}
