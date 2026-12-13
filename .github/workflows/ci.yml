@@ -13,6 +13,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
       - uses: oven-sh/setup-bun@v2
       - name: install
         run: bun install --frozen-lockfile
